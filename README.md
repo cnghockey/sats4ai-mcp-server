@@ -141,7 +141,7 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | Tool | Description | Price |
 |------|-------------|-------|
 | `remove_background` | Remove background from any image (BiRefNet, SOTA) | 44 sats |
-| `upscale_image` | Upscale images 2x/4x with Real-ESRGAN | 5 sats |
+| `upscale_image` | Upscale images 2x/4x with Kandinsky Image SR 2.0 (output up to 4096x4096) | 60 sats |
 | `restore_face` | Restore blurry/damaged faces (CodeFormer) | 25 sats |
 | `colorize_image` | Colorize B&W photos (DDColor, ICCV 2023) | 5 sats |
 | `deblur_image` | Remove camera-shake blur (NAFNet, ECCV 2022) | 110 sats |
@@ -155,8 +155,8 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | Tool | Description | Price |
 |------|-------------|-------|
 | `vision` | Analyze and describe image content | 21 sats |
-| `ocr` | Extract text from PDFs and images | 10 sats/page |
-| `extract_receipt` | Receipt to structured JSON | 25 sats/page |
+| `ocr` | Extract text from PDFs and images | 4 sats/page |
+| `extract_receipt` | Receipt to structured JSON | 4 sats/page |
 | `file_convert` | Convert between 200+ file formats | 100 sats |
 | `pdf_merge` | Merge multiple PDFs into one | 100 sats |
 | `convert_html_to_pdf` | HTML/Markdown to PDF | 50 sats |
