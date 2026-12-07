@@ -83,7 +83,8 @@ const README_PRICES = {
   send_email: ["send-email", 200],
   e_signature: ["e-signature", 1000],
   boardingpass_wallet: ["boardingpass-wallet", 100],
-  remove_background: ["remove-background", 44],
+  // A TIERED service pins every tier, in manifest order; the README row must name each one.
+  remove_background: ["remove-background", [18, 47, 90]],
   upscale_image: ["upscale-image", 60],
   restore_face: ["restore-face", 25],
   colorize_image: ["colorize-image", 5],
@@ -113,9 +114,12 @@ const README_PRICES = {
   let pinned = 0;
 
   for (const [tool, [id, expected]] of Object.entries(README_PRICES)) {
-    const amount = byId[id] && byId[id].pricing && byId[id].pricing.amount;
-    if (typeof amount !== "number") {
-      priceDrift.push(`${tool}: "${id}" has no flat amount in the live manifest — remap or unpin it`);
+    const pricing = byId[id] && byId[id].pricing;
+    const amounts = !pricing ? []
+      : typeof pricing.amount === "number" ? [pricing.amount]
+      : Array.isArray(pricing.tiers) ? pricing.tiers.map((t) => t.amount) : [];
+    if (!amounts.length || !amounts.every((a) => typeof a === "number")) {
+      priceDrift.push(`${tool}: "${id}" has no flat or tiered amount in the live manifest — remap or unpin it`);
       continue;
     }
     // 1. Does the README table still agree with what the API charges?
@@ -126,16 +130,16 @@ const README_PRICES = {
     }
     pinned++;
     const nums = [...row.matchAll(/([\d,]+)\s*sats?/gi)].map((m) => Number(m[1].replace(/,/g, "")));
-    if (!nums.includes(amount)) {
+    if (!amounts.every((a) => nums.includes(a))) {
       priceDrift.push(
-        `${tool}: README says ${nums.join("/") || "(no number)"} but the API charges ${amount} sats`,
+        `${tool}: README says ${nums.join("/") || "(no number)"} but the API charges ${amounts.join("/")} sats`,
       );
     }
     // 2. Does the pin in THIS file still match? Catches a reprice that updated
     //    the README by hand and left the guard describing the old world.
-    if (amount !== expected) {
+    if (String([].concat(expected)) !== String(amounts)) {
       priceDrift.push(
-        `${tool}: pinned ${expected} here but the API charges ${amount} — update BOTH the README row and the pin`,
+        `${tool}: pinned ${[].concat(expected).join("/")} here but the API charges ${amounts.join("/")} — update BOTH the README row and the pin`,
       );
     }
   }

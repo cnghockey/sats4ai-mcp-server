@@ -140,7 +140,7 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 ### Image Processing
 | Tool | Description | Price |
 |------|-------------|-------|
-| `remove_background` | Remove background from any image (BiRefNet, SOTA) | 44 sats |
+| `remove_background` | Remove background from any image (BiRefNet, SOTA) | by photo size: 18 sats up to 4.2 MP, 47 sats up to 12.6 MP, 90 sats up to 25 MP |
 | `upscale_image` | Upscale images 2x/4x with Kandinsky Image SR 2.0 (output up to 4096x4096) | 60 sats |
 | `restore_face` | Restore blurry/damaged faces (CodeFormer) | 25 sats |
 | `colorize_image` | Colorize B&W photos (DDColor, ICCV 2023) | 5 sats |
