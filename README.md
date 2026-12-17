@@ -6,7 +6,7 @@
 
 **The permissionless communication supercharger for AI agents. 40+ tools paid with Bitcoin Lightning. No signup, no API keys, no KYC.**
 
-A remote [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that gives AI agents access to AI phone calls in any language, voice in 602 languages, translation across 119, fax, SMS, transcription, audiobooks, image generation, music, document extraction, and more — all paid per-use with Lightning Network micropayments.
+A remote [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that gives AI agents access to AI phone calls in any language, voice in 602 languages, translation across 165, fax, SMS, transcription, audiobooks, image generation, music, document extraction, and more — all paid per-use with Lightning Network micropayments.
 
 ## Quick Setup
 
@@ -117,8 +117,8 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | `video` | Generate videos from text prompts | ~250-400 sats/sec by resolution (768p 250 / 2K 400) |
 | `video_from_image` | Animate a still image into video | ~250-400 sats/sec by resolution (768p 250 / 2K 400) |
 | `text` | Chat with AI language models (Kimi K3.1 Pro, 1M context). Text only: images go to image analysis | ~1 sat/15 chars (best) · ~1 sat/1000 (standard) |
-| `translate_text` | Translate text across 119 languages | from 1 sat/1000 chars |
-| `translate_rare_language` | Translate into **452 languages frontier models don't serve** — Bhojpuri, Maithili, Magahi, Manipuri, Quechua, Shan… each with a measured quality score | from 50 sats |
+| `translate_text` | Translate text across 165 languages | from 1 sat/1000 chars |
+| `translate_rare_language` | Translate into **452 languages, 228 of them not supported by ChatGPT, Claude or Gemini** — Magahi, Chhattisgarhi, Manipuri, Kashmiri, Shan… each with a measured quality tier | from 50 sats |
 | `music` | Generate songs with AI vocals, or an instrumental (structure tags, no words) | 5 sats/sec, 15-300s (75-1,500 sats) · written lyrics +25 |
 | `3d` | Convert a photo to a 3D GLB model | 1,600 sats |
 
