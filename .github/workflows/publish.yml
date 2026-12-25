@@ -23,4 +23,7 @@ jobs:
           node-version: 24   # Trusted Publisher needs npm 11.5.1 or later
           registry-url: https://registry.npmjs.org
       - name: Publish
-        run: npm --version && npm publish --provenance --access public
+        run: |
+          npm --version
+          # npm hides why a sign-in was refused: it prints only a 404. Show its sign-in lines.
+          npm publish --provenance --access public || { grep -hi " oidc " ~/.npm/_logs/*-debug-0.log; exit 1; }
