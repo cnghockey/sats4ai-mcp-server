@@ -6,7 +6,7 @@
 
 **The permissionless communication supercharger for AI agents. 40+ tools paid with Bitcoin Lightning. No signup, no API keys, no KYC.**
 
-A remote [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that gives AI agents access to AI phone calls in any language, voice in 602 languages, translation across 165, fax, SMS, transcription, audiobooks, image generation, music, document extraction, and more — all paid per-use with Lightning Network micropayments.
+A remote [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that gives AI agents access to AI phone calls in any language, voice in 602 languages, translation across 167, fax, SMS, transcription, audiobooks, image generation, music, document extraction, and more — all paid per-use with Lightning Network micropayments.
 
 ## Quick Setup
 
@@ -114,16 +114,17 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | Tool | Description | Price |
 |------|-------------|-------|
 | `image` | Generate images from text prompts | 100-1,200 sats |
-| `video` | Generate videos from text prompts | ~250-400 sats/sec by resolution (768p 250 / 2K 400) |
-| `video_from_image` | Animate a still image into video | ~250-400 sats/sec by resolution (768p 250 / 2K 400) |
-| `text` | Chat with AI language models (Kimi K3.1 Pro, 1M context). Text only: images go to image analysis | ~1 sat/15 chars (best) · ~1 sat/1000 (standard) |
-| `translate_text` | Translate text across 165 languages | from 1 sat/1000 chars |
+| `video` | Generate videos from text prompts | ~250-400 sats/sec by resolution (720p 250 / 1080p 400) |
+| `video_from_image` | Animate a still image into video | ~250-400 sats/sec by resolution (720p 250 / 1080p 400) |
+| `text` | Chat with AI language models (Kimi K3.1 Pro, 1M context). Text only: images go to image analysis | ~15 chars/sat (best) · ~680 chars/sat (standard) |
+| `translate_text` | Translate text across 167 languages | ~680 chars/sat on the standard engine, min 1 sat |
 | `translate_rare_language` | Translate into **452 languages, 228 of them not supported by ChatGPT, Claude or Gemini** — Magahi, Chhattisgarhi, Manipuri, Kashmiri, Shan… each with a measured quality tier | from 50 sats |
-| `music` | Generate songs with AI vocals, or an instrumental (structure tags, no words) | 300 sats a song, any length · written lyrics +25 |
+| `multilingual_ask` | Ask a question in your own language and get the answer back in that language, in one payment | Your question plus a fixed 2,000-character answer allowance. `create_payment` returns the exact quote |
+| `music` | Generate songs with AI vocals, or an instrumental (structure tags, no words) | 300 sats a song, any length |
 | `3d` | Convert a photo to a 3D GLB model | 1,600 sats |
 
 > **Translation price varies by language.** The target language picks the engine, so a language
-> served by a stronger model costs more than the standard 1 sat/1000 characters. `GET /api/languages`
+> served by a stronger model costs more than the standard engine. `GET /api/languages`
 > returns the exact price, the model and its measured chrF score for every language, and the 402
 > challenge always quotes the real amount before you pay.
 
@@ -133,6 +134,7 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 |------|-------------|-------|
 | `tts` | Text to speech (3 tiers, 602+ languages) | per-char, from 1 sat |
 | `transcription` | Speech to text (13 languages) | 10 sats/min |
+| `transcribe_translate` | Audio in 13 languages to a transcript AND a translation into any of 167 languages, in one payment (async) | Per minute of audio, plus the translation. `create_payment` returns the exact quote |
 | `voice_clone` | Clone a voice from an audio sample | 7,500 sats |
 | `epub_to_audiobook` | Convert books (EPUB/PDF/TXT) to AI-narrated audiobooks | 500+ sats |
 | `translate_epub` | Translate a whole EPUB into another language — EPUB in, EPUB out, markup intact (async; `create_payment` needs `characterCount` + `targetLanguage`) | per character on the target language's engine rate, min 50 sats |
@@ -148,6 +150,8 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | `detect_nsfw` | Classify image safety (normal/suggestive/explicit) | 2 sats |
 | `detect_objects` | Detect objects with bounding boxes (Grounding DINO) | 5 sats |
 | `remove_object` | Remove objects by description — no mask needed | 130 sats |
+| `isolate_object` | Cut one named object out of a photo: a transparent PNG with only that object (SAM 3). No match: the payment is refunded | 33 sats |
+| `estimate_depth` | Depth map from a single photo, greyscale and colour (Depth Anything V2) | 5 sats |
 | `image_edit` | Edit images with AI instructions | Dynamic (varies by model) — check `get_model_pricing` |
 
 ### Vision & Documents
@@ -169,6 +173,7 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | `send_sms` | Send SMS worldwide | Dynamic (varies by destination) — `create_payment` returns the exact quote |
 | `place_call` | Place automated phone calls | Dynamic (varies by destination) — `create_payment` returns the exact quote |
 | `ai_call` | Send an AI voice agent to make a two-way call | Varies by destination and duration — `create_payment` returns the exact quote |
+| `confirm_ai_call` | Answer the questions the AI call asks before it dials (when its state is `pending_confirm`) | Included in the call payment |
 | `open_voice_bridge` | Open a phone call that YOUR agent drives, one turn at a time. We dial and transcribe. Your agent replies. Turn-based, not real-time: about 2 seconds of ours pass between the callee's last word and the start of your reply, plus your model's thinking time | A deposit, priced by destination — `create_payment` returns the exact quote |
 | `voice_bridge_say` | Speak into the open call: text (602 languages) or your own audio. Keep each reply to one or two sentences (700 speech units at most). The callee cannot interrupt | Included in the deposit |
 | `poll_voice_bridge` | Read what the callee said. Pass `waitMs` (up to 25000) to get the transcript as soon as they finish talking | Included in the deposit |
@@ -181,11 +186,14 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 |------|-------------|
 | `list_models` | Browse available AI models and pricing |
 | `get_model_pricing` | Get pricing for a specific model |
+| `get_cost_estimate` | Get a sat quote before you create a payment. Call it with no inputs to see the services it can quote |
 | `create_payment` | Create a Lightning invoice for a service |
 | `check_payment_status` | Check if payment was received. With a cart id, it shows the state of each item |
-| `create_cart` | Pay for 2 to 10 calls with ONE invoice (up to 2,000 sats in all). Each item then works as a normal payment. An item you do not use is refunded for its own price after about an hour |
+| `create_cart` | Pay for 2 to 20 calls with ONE invoice (up to 10,000 sats in all). Each item then works as a normal payment. An item you do not use is refunded for its own price after about an hour |
 | `check_job_status` | Poll async jobs (video, 3D, audiobook, EPUB translation) |
 | `get_job_result` | Get completed job results |
+| `await_result` | Wait for an async job and get its result in one call, with no polling loop |
+| `get_error_codes` | List every error code the API can return |
 | `request_refund` | Request a refund for a failed service |
 | `vote_on_service` | Upvote or downvote a planned service |
 | `list_planned_services` | See upcoming services and vote |
@@ -246,7 +254,7 @@ Pair with a Lightning wallet MCP server so your agent can pay autonomously:
 
 The agent uses `lightning-wallet` to pay invoices from `sats4ai`, enabling fully autonomous AI tool usage.
 
-Some agent wallets cap how many payments they send in an hour. `create_cart` takes 2 to 10 items and returns ONE invoice, so a whole task is ONE payment. Each item then works with its own `paymentId`. Keep those ids: the cart id cannot run a tool.
+Some agent wallets cap how many payments they send in an hour. `create_cart` takes 2 to 20 items and returns ONE invoice, so a whole task is ONE payment. Each item then works with its own `paymentId`. Keep those ids: the cart id cannot run a tool.
 
 ## Block Buzz
 

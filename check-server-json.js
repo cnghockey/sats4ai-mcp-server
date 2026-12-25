@@ -91,6 +91,8 @@ const README_PRICES = {
   detect_nsfw: ["detect-nsfw", 2],
   detect_objects: ["detect-objects", 5],
   remove_object: ["remove-object", 130],
+  isolate_object: ["isolate-object", 33],
+  estimate_depth: ["estimate-depth", 5],
 };
 
 (async () => {

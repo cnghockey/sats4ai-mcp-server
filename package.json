@@ -1,7 +1,7 @@
 {
   "name": "sats4ai-mcp",
-  "version": "1.5.16",
-  "description": "Permissionless communication supercharger MCP server — 40+ Lightning-paid tools: AI phone calls in any language, voice in 602 languages, translation across 165 languages plus 452 on a rare-language engine, fax, SMS, transcription, audiobooks, and more. No signup, no API keys, no KYC.",
+  "version": "1.5.17",
+  "description": "Permissionless communication supercharger MCP server — 40+ Lightning-paid tools: AI phone calls in any language, voice in 602 languages, translation across 167 languages plus 452 on a rare-language engine, fax, SMS, transcription, audiobooks, and more. No signup, no API keys, no KYC.",
   "main": "index.js",
   "bin": {
     "sats4ai-mcp": "./server.js"
