@@ -45,7 +45,7 @@ body:
         - video_from_image
         - 3d
         - remove_background / upscale_image / restore_face
-        - colorize_image / deblur_image / remove_object
+        - colorize_image / remove_object
         - detect_nsfw / detect_objects
         - create_payment
         - check_payment_status

@@ -88,7 +88,6 @@ const README_PRICES = {
   upscale_image: ["upscale-image", 60],
   restore_face: ["restore-face", 25],
   colorize_image: ["colorize-image", 5],
-  deblur_image: ["deblur-image", 110],
   detect_nsfw: ["detect-nsfw", 2],
   detect_objects: ["detect-objects", 5],
   remove_object: ["remove-object", 130],

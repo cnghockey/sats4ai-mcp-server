@@ -45,7 +45,6 @@ const TOOLS = [
   "detect_objects",
   "remove_object",
   "colorize_image",
-  "deblur_image",
   "render_card",
 ];
 

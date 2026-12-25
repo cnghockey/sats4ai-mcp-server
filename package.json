@@ -41,7 +41,6 @@
     "face-restoration",
     "object-detection",
     "colorization",
-    "deblurring",
     "nsfw-detection",
     "translation",
     "pdf-merge",

@@ -144,7 +144,6 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | `upscale_image` | Upscale images 2x/4x with Kandinsky Image SR 2.0 (output up to 4096x4096) | 60 sats |
 | `restore_face` | Restore blurry/damaged faces (CodeFormer) | 25 sats |
 | `colorize_image` | Colorize B&W photos (DDColor, ICCV 2023) | 5 sats |
-| `deblur_image` | Remove camera-shake blur (NAFNet, ECCV 2022) | 110 sats |
 | `render_card` | Typographic title card (PNG/JPEG) — deterministic layout, the text you send is the text that appears | 5 sats |
 | `detect_nsfw` | Classify image safety (normal/suggestive/explicit) | 2 sats |
 | `detect_objects` | Detect objects with bounding boxes (Grounding DINO) | 5 sats |
