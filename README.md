@@ -107,6 +107,7 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 - *"Remove the background from this image."*
 - *"Transcribe this audio file, then translate the transcript to English."*
 - *"Get a quote for faxing this 3-page PDF to +493023125123, then send it."*
+- *"Read https://sats4ai.com/shurikenobi/setup.md, then help me plan a duress alert for my bitcoin."*
 
 ## Available Tools
 
@@ -180,6 +181,20 @@ Once connected, just ask your agent. These prompts exercise the full flow — di
 | `end_voice_bridge` | Hang up. Returns the final transcript and a refund link for the unused deposit time | Included in the deposit |
 | `send_fax` | Send a fax worldwide (PDF URL or typed text) | 500 sats (≤10 pages), +50 sats/page after |
 | `receive_fax` | Open a 24h window to receive a fax, delivered to email | 500 sats (+200 OCR add-on) |
+
+### Duress alert (ShurikenObi)
+
+[ShurikenObi](https://sats4ai.com/shurikenobi) is a duress alert for people who hold bitcoin. The user sets it up once: a codename, 1 to 10 trusted contacts, and the words each one hears and reads. Later, one web request from the user's own trigger (a hidden button, a sensor, a script) makes us call and text all of them. A US number gets the call only.
+
+**Not an emergency service.** Nobody watches for the alert, and nobody calls the police for the user.
+
+| Tool | Description | Price |
+|------|-------------|-------|
+| `shurikenobi_setup` | Make a setup. This tool makes its own Lightning invoice: do not call `create_payment`. It returns two credentials, shown once | Prepaid, 3 to 20 alerts, priced by the country of each contact |
+| `shurikenobi_check` | Readiness check of a setup: balance, price of one alert, days to expiry. It sends nothing | Free |
+| `shurikenobi_alert` | Send a drill or the real alert. Call it only when the user asks for it in the chat. It works from 10 minutes after the setup. The user's own trigger works at once | Paid from the setup's balance |
+
+An AI in the cloud can keep what the user types. To keep the names and numbers out of the chat, plan with the AI and let the user fill in the [setup page](https://sats4ai.com/shurikenobi/setup). The AI reads this first: [guide for an AI](https://sats4ai.com/shurikenobi/setup.md). Instructions for each trigger: [shurikenobi-triggers](https://github.com/cnghockey/shurikenobi-triggers).
 
 ### Helper Tools
 | Tool | Description |
